@@ -109,6 +109,10 @@
   .pickup-table td{padding:14px 18px;border-bottom:1px solid var(--line);color:#4a423c;vertical-align:top;}
   .pickup-table td strong{color:var(--ink);}
   .pickup-table .addr{font-size:0.8rem;color:#8a8078;}
+  .pickup-table tr.month-row td{background:var(--cream,#f7f1e8);font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:600;color:var(--brown);padding:10px 18px;}
+  .pickup-table tr.past td{text-decoration:line-through;color:#aaa098;}
+  .pickup-table tr.past td strong{color:#aaa098;}
+  .pickup-table .done-tag{display:inline-block;text-decoration:none;font-size:0.7rem;letter-spacing:0.05em;text-transform:uppercase;background:#e8e1d8;color:#6e655d;border-radius:10px;padding:2px 8px;margin-left:6px;}
   .about-strip{display:flex;gap:40px;align-items:flex-start;}
   .about-strip .about-text{flex:1;}
 
@@ -374,43 +378,63 @@
         <tr><th>Market</th><th>Date</th><th>Time</th><th>Location</th></tr>
       </thead>
       <tbody>
-        <tr>
+        <tr class="month-row"><td colspan="4">November</td></tr>
+        <tr data-date="2026-11-21">
           <td><strong>MCC Saturday Morning Market</strong></td>
           <td>Sat, Nov 21</td>
           <td>8:30 AM – 1:30 PM</td>
           <td>Muslim Community Center (MCC)<br><span class="addr">15200 New Hampshire Ave, Silver Spring, MD 20905<br>Inside the musalla</span></td>
         </tr>
-        <tr>
+        <tr data-date="2026-11-21">
           <td><strong>Mistletoe at Midday Maker's Mart</strong></td>
           <td>Sat, Nov 21</td>
           <td>11:30 AM – 3:30 PM</td>
           <td>Robinson Nature Center<br><span class="addr">6692 Cedar Ln, Columbia, MD 21044</span></td>
         </tr>
-        <tr>
+        <tr data-date="2026-11-28">
+          <td><strong>Small Business Saturday at The Avenue<br><span class="addr">Savory items &amp; sourdough loaves only, no sweets</span></strong></td>
+          <td>Sat, Nov 28</td>
+          <td>11 AM – 4 PM</td>
+          <td>The Avenue at White Marsh<br><span class="addr">8125 Honeygo Blvd, White Marsh, MD 21236</span></td>
+        </tr>
+        <tr class="month-row"><td colspan="4">December</td></tr>
+        <tr data-date="2026-12-05">
           <td><strong>MCC Saturday Morning Market</strong></td>
           <td>Sat, Dec 5</td>
           <td>8:30 AM – 1:30 PM</td>
           <td>Muslim Community Center (MCC)<br><span class="addr">15200 New Hampshire Ave, Silver Spring, MD 20905<br>Inside the musalla</span></td>
         </tr>
-        <tr>
+        <tr data-date="2026-12-05">
           <td><strong>NoVa Nite Market</strong></td>
-          <td>Sun, Dec 6</td>
+          <td>Sat, Dec 5</td>
           <td>3 – 8 PM</td>
           <td>Frederick, MD<br><span class="addr">5400 Holiday Dr, Frederick, MD 21703</span></td>
         </tr>
-        <tr>
+        <tr data-date="2026-12-06">
+          <td><strong>Baltimore County Arts Guild Holiday Market</strong></td>
+          <td>Sun, Dec 6</td>
+          <td>12 – 4 PM</td>
+          <td>Catonsville Clubhouse<br><span class="addr">10 St. Timothy's Ln, Catonsville, MD 21228</span></td>
+        </tr>
+        <tr data-date="2026-12-12">
           <td><strong>The Bunny Hive Holiday Market</strong></td>
           <td>Sat, Dec 12</td>
           <td>10 AM – 1 PM</td>
           <td>The Bunny Hive<br><span class="addr">4925 Auburn Ave, Bethesda, MD 20814<br>Indoor market</span></td>
         </tr>
-        <tr>
+        <tr data-date="2026-12-19">
           <td><strong>Holiday Market at Peabody Heights Brewery</strong></td>
           <td>Sat, Dec 19</td>
           <td>1 – 5 PM</td>
           <td>Peabody Heights Brewery<br><span class="addr">401 E 30th St, Baltimore, MD 21218</span></td>
         </tr>
-        <tr>
+        <tr data-date="2026-12-17">
+          <td><strong>Revive</strong></td>
+          <td>Thu, Dec 17</td>
+          <td>7:30 PM</td>
+          <td>Islamic Society of Baltimore (ISB)<br><span class="addr">6631 Jonnycake Rd, Baltimore, MD 21244</span></td>
+        </tr>
+        <tr data-date="2026-12-27">
           <td><strong>Market at the Garage at R. House</strong></td>
           <td>Sun, Dec 27</td>
           <td>11 AM – 3 PM</td>
@@ -511,13 +535,16 @@
         <div class="field">
           <label>Pickup location <span class="tag">optional</span></label>
           <select name="pickup_location">
-            <option>MCC, Silver Spring, Sat Nov 21</option>
-            <option>Mistletoe at Midday, Robinson Nature Center, Columbia, Sat Nov 21</option>
-            <option>MCC, Silver Spring, Sat Dec 5</option>
-            <option>NoVa Nite Market, Frederick, Sun Dec 6</option>
-            <option>The Bunny Hive, Bethesda, Sat Dec 12</option>
-            <option>Peabody Heights Brewery, Baltimore, Sat Dec 19</option>
-            <option>Garage at R. House, Baltimore, Sun Dec 27</option>
+            <option data-date="2026-11-21">MCC, Silver Spring, Sat Nov 21</option>
+            <option data-date="2026-11-21">Mistletoe at Midday, Robinson Nature Center, Columbia, Sat Nov 21</option>
+            <option data-date="2026-11-28">The Avenue at White Marsh, Sat Nov 28 (savory &amp; loaves only)</option>
+            <option data-date="2026-12-05">MCC, Silver Spring, Sat Dec 5</option>
+            <option data-date="2026-12-05">NoVa Nite Market, Frederick, Sat Dec 5</option>
+            <option data-date="2026-12-06">Baltimore County Arts Guild, Catonsville, Sun Dec 6</option>
+            <option data-date="2026-12-12">The Bunny Hive, Bethesda, Sat Dec 12</option>
+            <option data-date="2026-12-19">Peabody Heights Brewery, Baltimore, Sat Dec 19</option>
+            <option data-date="2026-12-17">Revive, ISB, Baltimore, Thu Dec 17, 7:30 PM</option>
+            <option data-date="2026-12-27">Garage at R. House, Baltimore, Sun Dec 27</option>
             <option>I need a different time (add details in notes)</option>
           </select>
         </div>
@@ -568,5 +595,21 @@
   </div>
 </footer>
 
+<script>
+/* Auto-mark finished markets and hide them from the pickup dropdown */
+(function(){
+  var now=new Date(); var today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  function past(el){var p=el.getAttribute('data-date').split('-');return new Date(+p[0],p[1]-1,+p[2])<today;}
+  document.querySelectorAll('.pickup-table tr[data-date]').forEach(function(tr){
+    if(past(tr)){tr.classList.add('past');var tag=document.createElement('span');tag.className='done-tag';tag.textContent='Done';tr.querySelector('td').appendChild(tag);}
+  });
+  document.querySelectorAll('.pickup-table tr.month-row').forEach(function(m){
+    var n=m.nextElementSibling,any=false;
+    while(n&&!n.classList.contains('month-row')){if(!n.classList.contains('past'))any=true;n=n.nextElementSibling;}
+    if(!any){m.querySelector('td').textContent+=' (complete)';}
+  });
+  document.querySelectorAll('option[data-date]').forEach(function(o){if(past(o))o.remove();});
+})();
+</script>
 </body>
 </html>
