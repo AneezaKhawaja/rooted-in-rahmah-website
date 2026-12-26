@@ -66,6 +66,10 @@
     padding:12px 27px;font-size:0.85rem;margin-left:14px;
   }
 
+  .notice{background:#fff;border-bottom:1px solid var(--line);padding:20px 0;text-align:center;}
+  .notice p{font-size:0.95rem;color:#4a423c;margin:0 auto 14px;}
+  .notice strong{color:var(--brown);}
+
   section{padding:64px 0;border-top:1px solid var(--line);}
   section .eyebrow{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.15rem;color:var(--brown);margin-bottom:8px;}
   section h2{font-size:2rem;margin-bottom:28px;}
@@ -175,12 +179,20 @@
       <a href="#menu">Menu</a>
       <a href="#discard">Discard &amp; Sweets</a>
       <a href="#pickup">Pickup</a>
-      <a href="#order">Order</a>
+      <a href="https://sourdough-studio.local.site/s/order">Order</a>
       <a href="#about">About</a>
       <a class="home-link" href="https://rootedinrahmah.com/index.html">Rooted in Rahmah ↗</a>
     </div>
   </nav>
 </header>
+
+<!-- Shows only until Sunday, Dec 27, 2026 at 2 PM Eastern -->
+<div class="notice" id="pickup-notice" data-until="2026-12-27T14:00:00-05:00" hidden>
+  <div class="wrap">
+    <p><strong>Still taking orders for this Sunday!</strong> Pick up Dec 27, 12 to 2 PM, at Font Hill Wetland Park. Limited quantities, while they last.</p>
+    <a href="https://sourdough-studio.local.site/s/order" class="btn">Order on Square</a>
+  </div>
+</div>
 
 <section class="hero">
   <div class="wrap">
@@ -635,6 +647,11 @@
 </footer>
 
 <script>
+/* Show the pickup notice only until its end time */
+(function(){
+  var n=document.getElementById('pickup-notice');
+  if(n&&new Date()<new Date(n.getAttribute('data-until')))n.hidden=false;
+})();
 /* Auto-mark finished markets and hide them from the pickup dropdown */
 (function(){
   var now=new Date(); var today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
