@@ -405,6 +405,10 @@
         <p>Meet me at Font Hill Wetland Park, Ellicott City, MD 21042. Look for the Sourdough Studio table and sign. No delivery at this time.</p>
       </div>
     </div>
+    <!-- Shows only until Sunday, Jan 17, 2027 at 10:30 AM Eastern -->
+    <div class="payment-note" data-until="2027-01-17T10:30:00-05:00" hidden>
+      <p><strong>Different pickup time on January 17:</strong> On Sunday, January 17, pickup is 9 to 10:30 AM at Font Hill Wetland Park.</p>
+    </div>
     <p style="margin-top:28px;"><a href="https://sourdough-studio.local.site/s/order" class="btn">Order for Sunday pickup</a></p>
 
     <div class="payment-note">
@@ -412,6 +416,22 @@
       <p style="margin-bottom:10px;"><strong>Running late or missed pickup:</strong> Please message me. Missed orders can be picked up the next Sunday or at an upcoming market, but aren't refunded.</p>
       <p><strong>Cancellations:</strong> Full refund until 10 PM Friday before your pickup. After that, your order is in progress and can't be refunded.</p>
     </div>
+
+    <div class="subhead" style="margin-top:40px;">2027 markets</div>
+    <table class="pickup-table">
+      <thead>
+        <tr><th>Market</th><th>Date</th><th>Time</th><th>Location</th></tr>
+      </thead>
+      <tbody>
+        <tr class="month-row"><td colspan="4">January</td></tr>
+        <tr data-date="2027-01-17">
+          <td><strong>Ramadan Bazaar</strong></td>
+          <td>Sun, Jan 17</td>
+          <td>12 – 4 PM</td>
+          <td>Muslim Family Center (MFC)<br><span class="addr">7168 Gateway Dr, Columbia, MD</span></td>
+        </tr>
+      </tbody>
+    </table>
 
     <div class="subhead" style="margin-top:40px;">2026 markets</div>
     <table class="pickup-table">
@@ -585,11 +605,10 @@
 </footer>
 
 <script>
-/* Show the pickup notice only until its end time */
-(function(){
-  var n=document.getElementById('pickup-notice');
-  if(n&&new Date()<new Date(n.getAttribute('data-until')))n.hidden=false;
-})();
+/* Show each timed notice only until its end time */
+document.querySelectorAll('[data-until]').forEach(function(n){
+  if(new Date()<new Date(n.getAttribute('data-until')))n.hidden=false;
+});
 /* Auto-mark finished markets and hide them from the pickup dropdown */
 (function(){
   var now=new Date(); var today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
